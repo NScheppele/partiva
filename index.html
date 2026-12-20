@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Partiva is an on-device stem practice studio for Android: split songs locally, remix the parts, loop difficult passages, and export practice mixes."
+    />
+    <title>Partiva — private on-device stem practice</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" />Partiva</a>
+        <nav class="nav" aria-label="Site">
+          <a href="./" aria-current="page">Overview</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Android stem practice studio</p>
+          <h1>Practice the part you need to hear.</h1>
+          <p class="lede">
+            Partiva imports a song you are authorized to use, separates it on your device into
+            vocals, drums, bass, and other, and gives you a focused practice mixer. Separation is
+            local: your audio is not uploaded to a Partiva server.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="privacy.html">Privacy practices</a>
+            <a
+              class="button secondary"
+              href="https://github.com/NScheppele/partiva/releases/tag/models-v1"
+              >Model release</a
+            >
+          </div>
+        </div>
+        <div class="hero-card" aria-label="The four separated stems">
+          <strong>Four practice stems</strong>
+          <div class="stem-grid" aria-hidden="true">
+            <div class="stem-row"><span>Vocals</span><span class="stem-bar"></span></div>
+            <div class="stem-row"><span>Drums</span><span class="stem-bar"></span></div>
+            <div class="stem-row"><span>Bass</span><span class="stem-bar"></span></div>
+            <div class="stem-row"><span>Other</span><span class="stem-bar"></span></div>
+          </div>
+          <p class="muted small">
+            First use downloads 78.85656 MB of fp16 ONNX models. After that, separation can run
+            without a network connection.
+          </p>
+        </div>
+      </section>
+
+      <section class="section plain" aria-labelledby="what-it-does">
+        <h2 id="what-it-does">What v1 does</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Import your audio</h3>
+            <p>
+              Open local or shared audio files, or paste a direct public URL to a supported audio
+              file. Streaming and social-media URLs are not converted or downloaded.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Separate on-device</h3>
+            <p>
+              Four neural-network models run on the phone. Playback can begin when enough of the
+              song is ready while separation continues in a foreground media job.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Practice with control</h3>
+            <p>
+              Adjust stem volume, mute, and solo; change playback speed without changing pitch;
+              transpose key; and loop a passage while you learn it.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Export your setup</h3>
+            <p>
+              Save the practice mixdown, selected individual stems, or both as timestamped AAC/M4A
+              files in a folder you choose. Speed, key, volume, mute, and solo settings are baked
+              into the export.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Designed for songs</h3>
+            <p>
+              Version 1 is scoped to songs up to 15 minutes. This keeps memory use, processing
+              time, and exported artifacts within the tested mobile range.
+            </p>
+          </article>
+          <article class="card">
+            <h3>One-time Pro unlock</h3>
+            <p>
+              The launch model is a free tier with 10 lifetime separations. Partiva Pro is a
+              one-time in-app purchase that unlocks unlimited separations and export; it is not a
+              subscription and the app does not show ads.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="privacy-first">
+        <h2 id="privacy-first">Private by architecture</h2>
+        <p>
+          There is no Partiva account and no server-side audio processing pipeline. Songs,
+          separated stems, mix settings, loop positions, and the local library stay in app storage
+          on the device unless you export them to a folder you select. The network is used only
+          for explicit actions such as downloading the separation models, fetching a direct URL
+          you pasted, verifying an in-app purchase with the store, or sending crash/feedback
+          diagnostics.
+        </p>
+        <p><a href="privacy.html">Read the privacy policy for the exact data categories.</a></p>
+      </section>
+
+      <section class="section" aria-labelledby="rights">
+        <h2 id="rights">Your recordings remain your responsibility</h2>
+        <p>
+          Import only audio that you own or are otherwise authorized to use. Separating a
+          recording into stems does not remove copyright, create a license, or grant permission to
+          distribute the original recording, the separated stems, or a remix. You are responsible
+          for obtaining permission from the relevant rightsholders before sharing or publishing
+          those outputs.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="models">
+        <h2 id="models">Model artifacts and integrity</h2>
+        <p>
+          Partiva v1 uses the four fp16 Spleeter ONNX artifacts mirrored in the project-controlled
+          GitHub release <code>models-v1</code>. Each file is pinned by byte length and SHA-256 in
+          the app before use.
+        </p>
+        <table>
+          <thead>
+            <tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>vocals.fp16.onnx</code></td>
+              <td>19,714,141</td>
+              <td><code>db47148ab1c52709ce694893f532c91abfe3edc4d46238939570e036a22878ca</code></td>
+            </tr>
+            <tr>
+              <td><code>drums.fp16.onnx</code></td>
+              <td>19,714,140</td>
+              <td><code>7ae4002e5633634674f74dc3356d5875b0da894d59ce0f60e844bb8f9cb8aa92</code></td>
+            </tr>
+            <tr>
+              <td><code>bass.fp16.onnx</code></td>
+              <td>19,714,139</td>
+              <td><code>ba4c4949a27222492cca49859901a873b4b71461dc48c7c5a51f93d31eb11f55</code></td>
+            </tr>
+            <tr>
+              <td><code>other.fp16.onnx</code></td>
+              <td>19,714,140</td>
+              <td><code>3cc59116cb7195946ab9596d8ca25984d09c0f8a70db8cf85d063132f97bc61d</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted small">
+          Total payload: 78,856,560 bytes (78.85656 MB decimal; about 75.20 MiB). Attribution and
+          weight-licensing analysis are on the <a href="licenses.html">licenses page</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>© 2026 Sharp Key Software. Partiva documentation site.</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+          <a href="https://github.com/NScheppele/partiva">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

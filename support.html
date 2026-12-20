@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Partiva support: report bugs, understand direct URL import limits, model downloads, exports, purchase restore, and copyright responsibilities."
+    />
+    <title>Support — Partiva</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" />Partiva</a>
+        <nav class="nav" aria-label="Site">
+          <a href="./">Overview</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html" aria-current="page">Support</a>
+          <a href="licenses.html">Licenses</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">Support</p>
+      <h1>Support</h1>
+      <p class="lede">
+        The support entry point is the public issue tracker:
+        <a href="https://github.com/NScheppele/partiva/issues">github.com/NScheppele/partiva/issues</a>.
+        A dedicated support email address is not yet published.
+      </p>
+
+      <section class="section" aria-labelledby="report">
+        <h2 id="report">Before filing an issue</h2>
+        <p>Please include the facts below when they are relevant. Do not attach private information or audio you do not have permission to share publicly.</p>
+        <ul class="checks">
+          <li>Partiva version and Android version.</li>
+          <li>Device model and approximate available memory, if known.</li>
+          <li>Whether the problem happened during file import, direct URL import, model download, separation, playback, looping, export, or purchase restore.</li>
+          <li>The audio container/codec and duration (for example, “MP3, 4 minutes”), not necessarily the recording itself.</li>
+          <li>Exact error text, reproduction steps, and whether retrying after restarting the app changes anything.</li>
+        </ul>
+        <p>
+          If a crash or feedback report was submitted through the in-app diagnostics flow, mention
+          approximately when it was sent so it can be correlated without posting diagnostics
+          publicly.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="faq">
+        <h2 id="faq">Frequent questions</h2>
+
+        <h3>Does Partiva upload my song?</h3>
+        <p>
+          No. Separation runs on the device. Imported audio and separated stems are stored locally
+          and are not sent to a Partiva server. Network access is still needed for explicit actions
+          such as the first model download or a direct URL import.
+        </p>
+
+        <h3>Why was my YouTube, Spotify, SoundCloud, or social-media link rejected?</h3>
+        <p>
+          Partiva only imports direct public audio-file URLs. It does not extract streams, bypass
+          DRM or platform delivery controls, or convert streaming/social pages. Use a file you own
+          or are authorized to download, or a direct file link from a host that explicitly exposes
+          one.
+        </p>
+
+        <h3>Why is there a large first download?</h3>
+        <p>
+          The four fp16 separation models total 78,856,560 bytes. They are downloaded once from the
+          project-controlled GitHub release, verified against pinned SHA-256 hashes, cached locally,
+          and reused. A corrupted cache file is deleted and downloaded again.
+        </p>
+
+        <h3>Can separation continue in the background?</h3>
+        <p>
+          Android separation and export run as foreground media jobs with a visible progress
+          notification. This gives the process higher priority, but Android can still terminate
+          apps under memory or power pressure. Interrupted separation is designed to resume from
+          its committed progress the next time the app runs.
+        </p>
+
+        <h3>What are the v1 limits?</h3>
+        <p>
+          Version 1 is scoped to songs up to 15 minutes and one separation or export job at a time.
+          It produces four stems: vocals, drums, bass, and other. It does not include cloud
+          separation, per-service streaming extractors, or a metronome.
+        </p>
+
+        <h3>What does Partiva Pro include?</h3>
+        <p>
+          The launch model is 10 free lifetime separations, with practice tools remaining available
+          on songs already in the library. Partiva Pro is a one-time in-app purchase for unlimited
+          separations and export. It is not a subscription. Purchases are restored through the app
+          store account that made the purchase.
+        </p>
+
+        <h3>Where do exports go?</h3>
+        <p>
+          Exports are written to the device folder you choose with the system storage picker. They
+          are timestamped AAC/M4A files. Partiva does not upload them or keep a second hidden copy
+          outside its normal working files.
+        </p>
+
+        <h3>Can I share the stems or remix I export?</h3>
+        <p>
+          Partiva cannot grant rights in someone else's recording. If the source audio is
+          copyrighted, you need permission from the relevant rightsholders before distributing the
+          original, separated stems, or a remix. Personal practice use may still be governed by
+          local law and the terms under which you obtained the recording.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="troubleshooting">
+        <h2 id="troubleshooting">Quick troubleshooting</h2>
+        <dl class="meta">
+          <dt>Model download stalls</dt>
+          <dd>Check available storage and network access, then retry. If the device is on a metered connection and Wi-Fi-only downloads are enabled, move to Wi-Fi or change that setting.</dd>
+          <dt>Separation fails</dt>
+          <dd>Confirm the file is a supported audio format within the v1 duration limit, close memory-heavy apps, and retry. If the failure repeats with one file, include its codec/duration in an issue.</dd>
+          <dt>Export is missing</dt>
+          <dd>Open the folder selected in the export controls with a file manager. If you changed or revoked folder access, choose the folder again and rerun export.</dd>
+          <dt>Pro does not restore</dt>
+          <dd>Confirm the device is signed into the same store account used for the purchase, then retry restore while online. If it still fails, open an issue without posting the purchase token.</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>© 2026 Sharp Key Software. Partiva documentation site.</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+          <a href="https://github.com/NScheppele/partiva">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

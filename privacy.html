@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Partiva privacy policy: on-device audio processing, direct URL imports, model downloads, Sentry diagnostics, and one-time in-app purchase data."
+    />
+    <title>Privacy policy — Partiva</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" />Partiva</a>
+        <nav class="nav" aria-label="Site">
+          <a href="./">Overview</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">Privacy policy</p>
+      <h1>Privacy policy</h1>
+      <p class="lede">
+        Effective date: 20 December 2026. This policy covers the Partiva Android app and this
+        static documentation site. It is written for the v1 launch scope and will be updated if
+        the data behavior changes.
+      </p>
+
+      <section class="section" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <ul class="checks">
+          <li>Audio separation runs on your device. Imported songs and separated stems are not uploaded to a Partiva server.</li>
+          <li>Partiva has no account system, no advertising SDK, and no cross-app tracking.</li>
+          <li>Network access is used for actions with a clear purpose: model download, a direct media URL you paste, store purchase verification, and crash/feedback diagnostics.</li>
+          <li>Partiva Pro, when purchased, is a one-time in-app purchase. Payment is processed by the app store; Partiva does not receive your payment card number.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="local-audio">
+        <h2 id="local-audio">Audio files, stems, library, and practice settings</h2>
+        <p>
+          When you import an audio file, Partiva copies or stages it in the app's private storage
+          and processes it locally. The separated stem files, song title, file metadata, playback
+          position-related state, speed and transpose settings, stem volume/mute/solo settings, and
+          export preferences are stored locally so your library can reopen and remember your
+          practice setup.
+        </p>
+        <p>
+          Partiva does not send the audio content, separated stems, or exported files to a server
+          operated for Partiva. Export writes files only to the device folder you explicitly choose
+          through the operating system's storage picker. You can remove library items in the app;
+          uninstalling the app removes app-private library data subject to normal operating-system
+          behavior. Files you exported outside app storage remain under your control and are not
+          deleted by uninstalling.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="url-imports">
+        <h2 id="url-imports">Direct URL imports</h2>
+        <p>
+          If you paste a URL, Partiva contacts that URL directly to validate and download the media
+          file. This necessarily discloses standard network connection information—such as your IP
+          address, request time, and client characteristics—to the operator of that URL and to the
+          network intermediaries needed to reach it. Partiva does not proxy the download through a
+          Partiva service.
+        </p>
+        <p>
+          Only direct public media links are supported. Streaming and social-media services are
+          rejected rather than extracted. You should not paste URLs containing secrets or access
+          tokens unless you trust the host and understand that the URL may be visible in network
+          logs operated by that host.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="models">
+        <h2 id="models">Separation model downloads</h2>
+        <p>
+          The first separation downloads four fp16 ONNX model files, totaling 78,856,560 bytes,
+          from the project-controlled GitHub release at
+          <code>https://github.com/NScheppele/partiva/releases/download/models-v1/</code>.
+          The files are cached on the device and checked against pinned byte lengths and SHA-256
+          digests before use. GitHub processes the download request according to its own privacy
+          statement and may retain standard service logs. The model files themselves do not contain
+          your audio or personal data.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="diagnostics">
+        <h2 id="diagnostics">Crash reports, performance diagnostics, and feedback</h2>
+        <p>
+          Release builds may use Sentry to capture crash reports, error diagnostics, performance
+          traces, and feedback that you choose to submit. Depending on the event, these diagnostics
+          can include app version, device model, operating-system version, locale or timezone
+          characteristics, memory/state measurements, error stack traces, timestamps, and actions
+          leading up to the error. Sentry may also process network metadata such as an IP address
+          as part of operating its service.
+        </p>
+        <p>
+          Partiva does not intentionally include imported audio, separated stems, exported files,
+          or your practice content in diagnostic events. If you submit feedback, the message and
+          any contact details or files you choose to type or include are sent to the diagnostics
+          service so the issue can be investigated. Do not include passwords, secrets, or audio you
+          do not have permission to share.
+        </p>
+        <p>
+          Sentry acts as a diagnostics processor/service provider. Its own privacy documentation
+          describes its handling and retention controls. Diagnostic collection is not used for
+          advertising, cross-app tracking, or sale of personal information.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="purchases">
+        <h2 id="purchases">One-time in-app purchase data</h2>
+        <p>
+          Partiva Pro is a one-time in-app purchase, not a subscription. The app store processes
+          the transaction and payment method. Partiva does not receive or store your payment card
+          number, bank details, or billing address.
+        </p>
+        <p>
+          To unlock and restore Pro, the app uses store-provided purchase or entitlement evidence
+          such as a purchase token, product identifier, purchase state, and store account-scoped
+          transaction metadata. Ownership state may be cached locally so Pro remains available with
+          fewer network checks. Store restoration depends on the store account used to buy the
+          product. Google Play's own privacy policy governs information Google collects in
+          processing the purchase.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="permissions">
+        <h2 id="permissions">Android permissions and device access</h2>
+        <ul class="checks">
+          <li><strong>Audio/file access:</strong> used when you select, share, or import an audio file and when you choose an export folder.</li>
+          <li><strong>Network access:</strong> used for explicit URL imports, model downloads, purchase verification, and diagnostics.</li>
+          <li><strong>Notifications / foreground service:</strong> used to show progress and cancellation for separation or export while a media-processing job keeps running at foreground priority.</li>
+        </ul>
+        <p>
+          Partiva does not use the microphone for stem separation v1 and does not request access to
+          contacts, precise location, or the advertising identifier.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="sharing">
+        <h2 id="sharing">Sharing, sale, ads, and analytics</h2>
+        <p>
+          Partiva does not sell personal information, does not share it for cross-context
+          behavioral advertising, and does not include an advertising SDK. Service providers are
+          limited to the infrastructure needed for the behavior described above: GitHub for public
+          site/model hosting, Sentry for diagnostics and feedback, and the app store for purchase
+          processing. A direct URL host necessarily receives the request you ask the app to make.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="children">
+        <h2 id="children">Children</h2>
+        <p>
+          Partiva is a general-audience music utility and does not knowingly require children to
+          create accounts or submit personal information. A parent or guardian should supervise
+          purchases and any feedback a child chooses to submit.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="retention">
+        <h2 id="retention">Retention and deletion</h2>
+        <p>
+          Local songs and settings remain until you delete them, clear app data, or uninstall the
+          app. Exported files remain where you saved them. Diagnostic and feedback retention is
+          managed in the Sentry project and is limited to what is needed to investigate reliability
+          issues. Purchase records may need to remain available through the store so a one-time
+          purchase can be restored.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="site">
+        <h2 id="site">This website</h2>
+        <p>
+          This is a static GitHub Pages site. It does not use cookies, analytics, advertising,
+          forms, or JavaScript trackers. GitHub may process standard hosting logs when you visit.
+          Model binaries are linked from GitHub Releases rather than served through Pages.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="contact">
+        <h2 id="contact">Contact and changes</h2>
+        <p>
+          Support and privacy questions can be filed at
+          <a href="https://github.com/NScheppele/partiva/issues">github.com/NScheppele/partiva/issues</a>.
+          Do not include sensitive personal information or copyrighted audio in a public issue.
+          Material changes to this policy will be reflected on this page with a new effective
+          date before or when the changed app behavior ships.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>© 2026 Sharp Key Software. Partiva documentation site.</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+          <a href="https://github.com/NScheppele/partiva">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

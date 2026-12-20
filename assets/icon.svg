@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Partiva</title>
+  <rect width="128" height="128" rx="28" fill="#0b7285"/>
+  <circle cx="49" cy="82" r="18" fill="#f7fbfb"/>
+  <path d="M63 82V31c0-4 3-7 7-6l23 5c5 1 8 5 8 10v9L67 43v39Z" fill="#f7fbfb"/>
+  <path d="M24 100h80" stroke="#e0a437" stroke-width="7" stroke-linecap="round"/>
+  <path d="M24 110h52" stroke="#5bc0d3" stroke-width="7" stroke-linecap="round"/>
+</svg>

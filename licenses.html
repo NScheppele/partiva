@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Partiva third-party notices for Deezer Spleeter, Best-Practice spleeter-4stems-onnx, sherpa-onnx, model weights, and redistribution evidence."
+    />
+    <title>Licenses and notices — Partiva</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" />Partiva</a>
+        <nav class="nav" aria-label="Site">
+          <a href="./">Overview</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html" aria-current="page">Licenses</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <p class="eyebrow">Licenses and notices</p>
+      <h1>Licenses and notices</h1>
+      <p class="lede">
+        This page documents the separation-model artifacts distributed with Partiva v1 and the
+        upstream notices relevant to those artifacts. It is not legal advice, and it is not yet a
+        complete bill of materials for every application dependency.
+      </p>
+
+      <section class="section" aria-labelledby="model-artifacts">
+        <h2 id="model-artifacts">Distributed model artifacts</h2>
+        <p>
+          Partiva downloads these four byte-identical ONNX files from
+          <a href="https://github.com/NScheppele/partiva/releases/tag/models-v1">the project-controlled <code>models-v1</code> GitHub release</a>:
+        </p>
+        <table>
+          <thead>
+            <tr><th>File</th><th>Bytes</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>vocals.fp16.onnx</code></td><td>19,714,141</td><td><code>db47148ab1c52709ce694893f532c91abfe3edc4d46238939570e036a22878ca</code></td></tr>
+            <tr><td><code>drums.fp16.onnx</code></td><td>19,714,140</td><td><code>7ae4002e5633634674f74dc3356d5875b0da894d59ce0f60e844bb8f9cb8aa92</code></td></tr>
+            <tr><td><code>bass.fp16.onnx</code></td><td>19,714,139</td><td><code>ba4c4949a27222492cca49859901a873b4b71461dc48c7c5a51f93d31eb11f55</code></td></tr>
+            <tr><td><code>other.fp16.onnx</code></td><td>19,714,140</td><td><code>3cc59116cb7195946ab9596d8ca25984d09c0f8a70db8cf85d063132f97bc61d</code></td></tr>
+          </tbody>
+        </table>
+        <p>
+          The bytes were mirrored from
+          <a href="https://huggingface.co/Best-Practice/spleeter-4stems-onnx">Best-Practice/spleeter-4stems-onnx</a>
+          at upstream revision
+          <code>486643021f18a4d057d282fff1d11b89a30e9887</code>. Their sizes and hashes matched the
+          Hugging Face tree metadata before they were republished. The corresponding conversion
+          source project is
+          <a href="https://github.com/madewith-bestpractice/spleeter-4stems-onnx">madewith-bestpractice/spleeter-4stems-onnx</a>.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="attribution">
+        <h2 id="attribution">Attribution</h2>
+        <ul class="checks">
+          <li><strong>Spleeter</strong> is by Deezer SA. The pretrained 4-stem weights are copyright © 2019–present Deezer SA.</li>
+          <li><strong>spleeter-4stems-onnx</strong> is by Brendan Fitzpatrick / madewith-bestpractice. It converts Deezer's TensorFlow checkpoint into self-contained ONNX graphs and is copyright © 2026 Brendan Fitzpatrick.</li>
+          <li><strong>sherpa-onnx</strong>, by the sherpa-onnx contributors at Xiaomi Corporation and Fangjun Kuang, provided the original TensorFlow→PyTorch→ONNX conversion route and U-Net implementation from which parts of the conversion project derive.</li>
+          <li><strong>ONNX Runtime</strong> executes the graphs in the app. Its application dependency notices should be included in the complete in-app third-party notice set before store distribution.</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="license-texts">
+        <h2 id="license-texts">License and notice texts preserved in this repository</h2>
+        <ul class="checks">
+          <li><a href="third-party/spleeter-4stems-onnx-Apache-2.0.txt">Apache License 2.0 from madewith-bestpractice/spleeter-4stems-onnx</a></li>
+          <li><a href="third-party/spleeter-4stems-onnx-NOTICE.txt">Upstream NOTICE from madewith-bestpractice/spleeter-4stems-onnx</a></li>
+          <li><a href="third-party/deezer-spleeter-MIT.txt">MIT license text from deezer/spleeter</a></li>
+        </ul>
+        <p>
+          The conversion project is Apache-2.0 because parts derive from sherpa-onnx. Its NOTICE
+          identifies the sherpa-onnx files used verbatim and the one U-Net file modified by
+          parameterising activation functions, satisfying the Apache-2.0 modification-notice
+          requirement. Partiva redistributes the resulting ONNX model artifacts, not the converter
+          source files, but preserves these notices because they are the upstream provenance and
+          license evidence for the conversion.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="weights">
+        <h2 id="weights">Spleeter weight licensing: evidence and remaining ambiguity</h2>
+        <p>
+          The strongest evidence that the pretrained weights are MIT-licensed is the peer-reviewed
+          Journal of Open Source Software paper by Spleeter's authors—Hennequin, Khlif, Voituret,
+          and Moussallam, <em>Spleeter: a fast and efficient music source separation tool with
+          pre-trained models</em>, JOSS 5(50):2154 (2020), doi:10.21105/joss.02154. It states:
+        </p>
+        <blockquote>
+          “Spleeter source code and pre-trained models are available on github and distributed
+          under a MIT license.”
+        </blockquote>
+        <p>
+          The ambiguity is that the <code>deezer/spleeter</code> README's license section says more
+          narrowly: “The code of Spleeter is MIT-licensed.” It does not explicitly repeat the word
+          “weights” or “pre-trained models” in that section. Deezer issues
+          <a href="https://github.com/deezer/spleeter/issues/898">#898</a> and
+          <a href="https://github.com/deezer/spleeter/issues/959">#959</a>, both asking for
+          explicit confirmation that the pretrained weights are covered, remained open without a
+          maintainer answer in the evidence reviewed on 20 December 2026.
+        </p>
+        <p>
+          The upstream conversion NOTICE also records Deezer's training-data provenance argument:
+          according to that notice, Deezer trained the models on its own licensed catalogue and
+          released weights because the training data could not be released, so the MUSDB18
+          non-commercial dataset terms are not upstream of these particular weights. That is an
+          important provenance argument, but it is not itself a new explicit license grant from
+          Deezer.
+        </p>
+        <div class="notice">
+          <strong>Practical position:</strong> the evidence favoring MIT-licensed weights is
+          substantial because the authors' peer-reviewed paper explicitly describes the pretrained
+          models as MIT-distributed and Deezer publicly distributes them. Nevertheless, commercial
+          redistribution is not represented here as absolutely certain because Deezer has not
+          clarified the repository license section or answered the open issues. This page preserves
+          the evidence rather than overstating it.
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="music-rights">
+        <h2 id="music-rights">Music copyrights and user responsibility</h2>
+        <p>
+          The model licenses above concern software and neural-network weights. They do not license
+          any song a user imports. A recording, composition, performance, and artwork can all have
+          separate rightsholders. Stem separation, pitch/tempo transformation, mixing, and export do
+          not erase those rights.
+        </p>
+        <p>
+          Users are responsible for ensuring they have permission to import, modify, export,
+          perform, publish, or distribute the resulting audio. Partiva's direct-URL importer is a
+          mechanism for lawful file access; it is not a license or a circumvention tool.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="site-rights">
+        <h2 id="site-rights">This site</h2>
+        <p>
+          Site copy and the Partiva name/logo presentation are © 2026 Sharp Key Software unless
+          otherwise noted. The upstream texts in <code>third-party/</code> remain under their own
+          copyrights and licenses.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>© 2026 Sharp Key Software. Partiva documentation site.</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+          <a href="licenses.html">Licenses</a>
+          <a href="https://github.com/NScheppele/partiva">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
