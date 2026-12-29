@@ -29,16 +29,16 @@
       <p class="eyebrow">Support</p>
       <h1>Support</h1>
       <p class="lede">
-        The support entry point is the public issue tracker:
-        <a href="https://github.com/NScheppele/partiva/issues">github.com/NScheppele/partiva/issues</a>.
-        A dedicated support email address is not yet published.
+        Questions, bugs, or feedback about Partiva? Email
+        <a href="mailto:sharpkeysoftware@gmail.com">sharpkeysoftware@gmail.com</a>, or use the
+        <a href="https://github.com/NScheppele/partiva/issues">public issue tracker</a>.
       </p>
 
       <section class="section" aria-labelledby="report">
-        <h2 id="report">Before filing an issue</h2>
+        <h2 id="report">Before you write</h2>
         <p>Please include the facts below when they are relevant. Do not attach private information or audio you do not have permission to share publicly.</p>
         <ul class="checks">
-          <li>Partiva version and Android version.</li>
+          <li>Partiva version, and your Android, iOS or iPadOS version.</li>
           <li>Device model and approximate available memory, if known.</li>
           <li>Whether the problem happened during file import, direct URL import, model download, separation, playback, looping, export, or purchase restore.</li>
           <li>The audio container/codec and duration (for example, “MP3, 4 minutes”), not necessarily the recording itself.</li>
@@ -81,7 +81,8 @@
           Android separation and export run as foreground media jobs with a visible progress
           notification. This gives the process higher priority, but Android can still terminate
           apps under memory or power pressure. Interrupted separation is designed to resume from
-          its committed progress the next time the app runs.
+          its committed progress the next time the app runs. On iPhone and iPad, keep Partiva open
+          while it works; interrupted separation resumes when you return.
         </p>
 
         <h3>What are the v1 limits?</h3>
@@ -101,7 +102,8 @@
 
         <h3>Where do exports go?</h3>
         <p>
-          Exports are written to the device folder you choose with the system storage picker. They
+          On Android, exports are written to the folder you choose in the system storage picker. On
+          iPhone and iPad, the share sheet opens so you can save them to Files or send them. They
           are timestamped AAC/M4A files. Partiva does not upload them or keep a second hidden copy
           outside its normal working files.
         </p>
